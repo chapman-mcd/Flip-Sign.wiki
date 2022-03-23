@@ -1,0 +1,36 @@
+# Key Parts:
+- Cache-friendly (need updated cachetools?)
+- Fix import statement mess
+- Improved font size handling
+- Proper unit tests / test driven development
+- Improve extensibility for new message types / generators
+- More elegant handling of messages vs message generators
+- Where does the update method live?
+
+# Open Questions:
+How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
+
+# Punted to Later:
+- Restructure as installable python package
+- Threaded / asyncio implementation
+
+# Desired cache / query frequencies:
+- Google Sheets - every loop (does not seem to be able to look for updates)
+    - Not regenerate list every time
+- Google Drive - every loop (is there a way to check if it has updated?)
+- Weather - locations daily, weather itself every 4h (longer for calendar locations?
+
+
+# Handling arbitrary adding of new classes:
+In google sheet:
+Column A: Class Name
+Column B: *args
+Columns C: **kwargs
+
+Inside python, have a dictionary like so:
+{‘SimpleTextMessage’: SimpleTextMessage, ‘SpecificDateMessage’: SpecificDateMessage}
+
+That way, adding new message classes is:
+1. Code them
+2. Add them to the dictionary
+3. Write them into the google sheet with appropriate *args and **kwargs
