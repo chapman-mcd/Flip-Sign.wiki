@@ -1,16 +1,20 @@
-# Key Parts:
-- Cache-friendly (need updated cachetools?)
-- Fix import statement mess
+# Key Motivations:
+## Enhancements:
+- Improve caching of information, especially weather API call results
 - Improved font size handling
-- Proper unit tests / test driven development
 - Improve extensibility for new message types / generators
 - More elegant handling of messages vs message generators
-- Where does the update method live?
+
+## Implement best practices learned since original development:
+- Fix import statement mess
+- Move structure towards proper python package (__init__.py, submodules, tests, etc)
+- Proper unit tests / test driven development
 
 # Open Questions:
-How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
+- Where does the update method live?
+- How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
 
-# Punted to Later:
+# Punted to later improvement scope:
 - Restructure as installable python package
 - Threaded / asyncio implementation
 
