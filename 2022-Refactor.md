@@ -25,7 +25,12 @@
 - Weather - locations daily, weather itself every 4h (longer for calendar locations?
 
 
-# Handling arbitrary adding of new classes:
+# Handling new `message` and `message_generator` classes:
+
+In the first iteration of the sign, adding functionality in the form of new message types was very cumbersome.  The master list of sign content lives in a Google Sheet, which is polled and then parsed to create the different message classes.  Each line contains the main message type in column A (e.g. `SpecificDateMessage`) and any additional information in columns B and C (e.g. “Christmas” and “20XX-12-25” for `SpecificDateMessage`). This was handled with a long `if … else` block, since the information in columns B and C needed to be passed differently to the message creator for each message type.  A major pain.
+
+## A Better Way?
+
 In google sheet:
 - Column A: Class Name
 - Column B: `*args` (as json)
