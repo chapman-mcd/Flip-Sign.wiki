@@ -27,14 +27,17 @@
 
 # Handling arbitrary adding of new classes:
 In google sheet:
-Column A: Class Name
-Column B: *args
-Columns C: **kwargs
+- Column A: Class Name
+- Column B: `*args` (as json)
+- Columns C: `**kwargs` (as json)
 
 Inside python, have a dictionary like so:
-{‘SimpleTextMessage’: SimpleTextMessage, ‘SpecificDateMessage’: SpecificDateMessage}
+
+`{‘SimpleTextMessage’: SimpleTextMessage, ‘SpecificDateMessage’: SpecificDateMessage}`
 
 That way, adding new message classes is:
 1. Code them
 2. Add them to the dictionary
 3. Write them into the google sheet with appropriate *args and **kwargs
+
+This will allow for standardized and future-proof handling of messages / message generators within the sign’s main loop without having to resort to `eval`ing anything.  Avoiding the security and stability risks of using `eval` is important even in a small private project.  References to the object types will live in the dictionary, so any typos or malicious injections will result in `KeyError`.  `*args` and `**kwargs` will be parsed safely by the `json` module.
