@@ -13,6 +13,7 @@
 # Open Questions:
 - Where does the update method live?
 - How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
+- How will the google sheet pull differentiate between `message`s and `message_generator`s?
 
 # Punted to later improvement scope:
 - Restructure as installable python package
