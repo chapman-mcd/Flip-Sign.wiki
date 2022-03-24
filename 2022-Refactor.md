@@ -1,7 +1,11 @@
+This is a repository for musings about the first refactor / rewrite of the sign project code.
+
+It’s a vehicle for organizing thoughts.
+
 # Key Motivations:
 ## Enhancements:
 - Improve caching of information, especially weather API call results
-- Improved font size handling
+- Improved font size handling (e.g. decide what size will fit)
 - Improve extensibility for new message types / generators
 - More elegant handling of messages vs message generators
 
@@ -9,6 +13,8 @@
 - Fix import statement mess
 - Move structure towards proper python package (__init__.py, submodules, tests, etc)
 - Proper unit tests / test driven development
+
+The “font size handling” item stands out against the rest which are mainly housekeeping items.  The reason for this is because font size handling is a big issue across the sign and in version 1 was dealt with separately across the different modules.
 
 # Open Questions:
 - Where does the update method live?
