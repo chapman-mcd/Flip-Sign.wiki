@@ -11,15 +11,15 @@ It’s a vehicle for organizing thoughts.
 
 ## Implement best practices learned since original development:
 - Fix import statement mess
-- Move structure towards proper python package (__init__.py, submodules, tests, etc)
+- Move structure towards proper python package (\_\_init\_\_.py, submodules, tests, etc)
 - Proper unit tests / test driven development
 
-The “font size handling” item stands out against the rest which are mainly housekeeping items.  The reason for this is because font size handling is a big issue across the sign and in version 1 was dealt with separately across the different modules.
+The “font size handling” item sticks out a bit against the rest which are mainly housekeeping items.  It still makes sense to include here because font size handling is a common issue across different `message` types and in version 1 was dealt with in a fragmented/haphazard way.
 
 # Open Questions:
 - Where does the update method live?
 - How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
-- How will the google sheet pull differentiate between `message`s and `message_generator`s?
+- How will the initial google sheet pull (or any other `message_generator`) differentiate between returned `message`s and `message_generator`s?
 
 # Punted to later improvement scope:
 - Restructure as installable python package
@@ -40,8 +40,7 @@ In the first iteration of the sign, adding functionality in the form of new mess
 
 In google sheet:
 - Column A: Class Name
-- Column B: `*args` (as json)
-- Columns C: `**kwargs` (as json)
+- Column B: `**kwargs` (as json)
 
 Inside python, have a dictionary like so:
 
@@ -50,6 +49,6 @@ Inside python, have a dictionary like so:
 That way, adding new message classes is:
 1. Code them
 2. Add them to the dictionary
-3. Write them into the google sheet with appropriate *args and **kwargs
+3. Write desired instances of them into the google sheet with appropriate `**kwargs`
 
-This will allow for standardized and future-proof handling of messages / message generators within the sign’s main loop without having to resort to `eval`ing anything.  Avoiding the security and stability risks of using `eval` is important even in a small private project.  References to the object types will live in the dictionary, so any typos or malicious injections will result in `KeyError`.  `*args` and `**kwargs` will be parsed safely by the `json` module.
+This will allow for standardized and future-proof handling of messages / message generators within the sign’s main loop without having to resort to `eval`ing anything.  Avoiding the security and stability risks of using `eval` is important even in a small private project.  References to the object types will live in the dictionary, so any typos or malicious attempts will result in `KeyError`.  `**kwargs` will be parsed safely by the `json` module.
