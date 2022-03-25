@@ -51,4 +51,4 @@ That way, adding new message classes is:
 2. Add them to the dictionary
 3. Write desired instances of them into the google sheet with appropriate `**kwargs`
 
-This will allow for standardized and future-proof handling of messages / message generators within the sign’s main loop without having to resort to `eval`ing anything.  Avoiding the security and stability risks of using `eval` is important even in a small private project.  References to the object types will live in the dictionary, so any typos or malicious attempts will result in `KeyError`.  `**kwargs` will be parsed safely by the `json` module.
+This will allow for standardized and future-proof handling of messages / message generators within the sign’s main loop without having to resort to `eval`ing anything.  Avoiding the security and stability risks of using `eval` is important even in a small private project.  References to the object types will live in the dictionary, so any typos or malicious attempts will result in `KeyError`.  `**kwargs` will be parsed safely from string to dict/list by the `json` module, and then used inside the class.
