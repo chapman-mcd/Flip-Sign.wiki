@@ -9,6 +9,7 @@ This update will address:
 - Improved font size handling (e.g. decide what size will fit)
 - Improve extensibility for new message types / generators
 - More elegant handling of messages vs message generators
+- A way to control the frequency that messages are displayed.  With a long list of messages to display, information such as weather tends to get diluted.  Need a simple method to control the dilution and adjust.
 
 ## Implement best practices learned since original development
 - Fix import statement mess
