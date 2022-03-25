@@ -2,28 +2,39 @@ This is a repository for musings about the first refactor / rewrite of the sign 
 
 It’s a vehicle for organizing thoughts.
 
-# Key Motivations:
-## Enhancements:
+# Objectives
+This update will address:
+## Enhancements
 - Improve caching of information, especially weather API call results
 - Improved font size handling (e.g. decide what size will fit)
 - Improve extensibility for new message types / generators
 - More elegant handling of messages vs message generators
 
-## Implement best practices learned since original development:
+## Implement best practices learned since original development
 - Fix import statement mess
 - Move structure towards proper python package (\_\_init\_\_.py, submodules, tests, etc)
 - Proper unit tests / test driven development
 
 The “font size handling” item sticks out a bit against the rest which are mainly housekeeping items.  It still makes sense to include here because font size handling is a common issue across different `message` types and in version 1 was dealt with in a fragmented/haphazard way.
 
+# Regrets
+This update will not address:
+- Restructure as installable python package (full setup.py)
+- Threaded / asyncio event loop implementation
+- On-request messages / Siri integration
+
+# Deprecated / removed from scope
+Previous advertised functionality which will be removed in this update:
+- Displays other than flip dot (e.g. LCD Display)
+- Variable-size flip dot displays
+- Message-based transitions (e.g. flashing stars between messages at same font size)
+
+In general this functionality was untested and so was unlikely to work anyway.  Removing it will clean up the code and simplify things.
+
 # Open Questions:
 - Where does the update method live?
 - How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
 - How will the initial google sheet pull (or any other `message_generator`) differentiate between returned `message`s and `message_generator`s?
-
-# Punted to later improvement scope:
-- Restructure as installable python package
-- Threaded / asyncio implementation
 
 # Desired cache / query frequencies:
 - Google Sheets - every loop (does not seem to be able to look for updates)
