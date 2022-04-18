@@ -35,7 +35,9 @@ In general this functionality was untested and so was unlikely to work anyway.  
 # Open Questions:
 - Where does the update method live?
 - How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
-- How will the initial google sheet pull (or any other `message_generator`) differentiate between returned `message`s and `message_generator`s?
+
+# Resolved Questions
+- Processing of the initial google sheet pull will be handled via a recursive function which calls any `message_generator`s it finds.  This will allow `message_generator`s to return both `message`s and `message_generator`s with no issue.
 
 # Desired cache / query frequencies:
 - Google Sheets - every loop (does not seem to be able to look for updates)
