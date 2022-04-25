@@ -53,6 +53,7 @@ def recursive_message_gen(messages_out, to_be_processed):
     if isinstance(next_up, message):
       messages_out.append(next_up)
       recursive_message_gen(messages_out, to_be_processed[1:])
+    # vs if the first item is a message generator
     elif isinstance(next_up, message_generator):
       to_add = next_up()
       recursive_message_gen(messages_out, to_add + to_be_processed[1:])
