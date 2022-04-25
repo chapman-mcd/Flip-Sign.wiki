@@ -39,7 +39,7 @@ In general this functionality was untested and so was unlikely to work anyway.  
 # Resolved Questions
 ## Processing `message` and `message_generator` objects in the same function
 Processing of the initial google sheet pull will be handled via a recursive function which calls any `message_generator`s it finds.  This will allow `message_generator`s to return both `message`s and `message_generator`s with no issue.
-```
+```python
 initial_list = Google_Sheet_Message_Gen(main_google_sheet_id)
 messages = []
 
