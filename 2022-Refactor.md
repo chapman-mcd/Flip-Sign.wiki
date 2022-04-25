@@ -48,7 +48,7 @@ def recursive_message_gen(messages_out, to_be_processed):
   if to_be_processed = []:
     return messages_out
   else:
-  next_up = to_be_processed[0]
+    next_up = to_be_processed[0]
     # if the first item is a message
     if isinstance(next_up, message):
       messages_out.append(next_up)
