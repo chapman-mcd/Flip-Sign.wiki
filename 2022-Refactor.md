@@ -37,7 +37,10 @@ In general this functionality was untested and so was unlikely to work anyway.  
 - How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
 
 # Resolved Questions
-- Processing of the initial google sheet pull will be handled via a recursive function which calls any `message_generator`s it finds.  This will allow `message_generator`s to return both `message`s and `message_generator`s with no issue.
+## Processing `message` and `message_generator` objects in the same function
+Processing of the initial google sheet pull will be handled via a recursive function which calls any `message_generator`s it finds.  This will allow `message_generator`s to return both `message`s and `message_generator`s with no issue.
+
+<script src="https://gist.github.com/chapman-mcd/7b5c11ba30f09190fb39b4202f3e0b6d.js"></script>
 
 # Desired cache / query frequencies:
 - Google Sheets - every loop (does not seem to be able to look for updates)
