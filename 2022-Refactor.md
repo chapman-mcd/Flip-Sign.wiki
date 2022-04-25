@@ -39,8 +39,26 @@ In general this functionality was untested and so was unlikely to work anyway.  
 # Resolved Questions
 ## Processing `message` and `message_generator` objects in the same function
 Processing of the initial google sheet pull will be handled via a recursive function which calls any `message_generator`s it finds.  This will allow `message_generator`s to return both `message`s and `message_generator`s with no issue.
+```
+initial_list = Google_Sheet_Message_Gen(main_google_sheet_id)
+messages = []
 
-<script src="https://gist.github.com/chapman-mcd/7b5c11ba30f09190fb39b4202f3e0b6d.js"></script>
+def recursive_message_gen(messages_out, to_be_processed):
+  # check for end of recursion
+  if to_be_processed = []:
+    return messages_out
+  else:
+  next_up = to_be_processed[0]
+    # if the first item is a message
+    if isinstance(next_up, message):
+      messages_out.append(next_up)
+      recursive_message_gen(messages_out, to_be_processed[1:])
+    elif isinstance(next_up, message_generator):
+      to_add = next_up()
+      recursive_message_gen(messages_out, to_add + to_be_processed[1:])
+
+recursive_message_gen(messages, initial_list)
+```
 
 # Desired cache / query frequencies:
 - Google Sheets - every loop (does not seem to be able to look for updates)
