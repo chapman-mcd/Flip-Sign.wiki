@@ -91,6 +91,7 @@ class FlipDotDisplay(object):
   def show(self, PIL.Image.Image):
     # Display the provided PIL image object on the sign
     ... do stuff ...
+    return None
   
   def update(self, Message):
     # Tell the provided message to update itself
