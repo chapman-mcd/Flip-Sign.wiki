@@ -66,7 +66,44 @@ recursive_message_gen(messages, initial_list)
 
 General outline of key methods for both `FlipDotDisplay and `Message` classes:
 ```python
+class Message(object):
+  def __init__(self):
+    # Do as little as possible in the init method
+    # Save provided info, look up location keys for weather
+    
+  def render(self):
+    # Get ready to display - determine font sizes, calculate
+    # time deltas, make any required API calls, save the
+    # resulting image and any key parameters (e.g. font size)
+    ... do stuff ...
+    self.parameter = parameter_value
+    self.image = result
+    
+  def get_image():
+    # Provides the actual image
+    return self.image
+
+  
 class FlipDotDisplay(object):
+  def __init__(self, ...):
+    ...
+    self.current_message = blank_message # Set an initial state
+    
+  def show(self, PIL.Image.Image):
+    # Display the provided PIL image object on the sign
+    ... do stuff ...
+  
+  def update(self, Message):
+    # Tell the provided message to update itself
+    Message.render()
+    # Determine transition function to use - some transition functions
+    # may only work for some message types.  Write a function to choose.
+    transition_function = select_transition_function(self.current_message, Message)
+    # Transition function returns a list of Image objects - display them
+    for image in transition_function(self.current_message, Message):
+      self.show(image)
+    # Update current_message
+    self.current_message = Message
 ```
 
 # Desired cache / query frequencies:
