@@ -64,7 +64,7 @@ recursive_message_gen(messages, initial_list)
 - How will the sign object and message objects interact?
 - When will the messages themselves update?  Will they pull their info when they are added to the list of messages, or as they are displayed?
 
-General outline of key methods for both `FlipDotDisplay and `Message` classes:
+General outline of key methods for both `FlipDotDisplay` and `Message` classes:
 ```python
 class Message(object):
   def __init__(self):
@@ -105,6 +105,9 @@ class FlipDotDisplay(object):
     # Update current_message
     self.current_message = Message
 ```
+
+Some rationale:
+- The message update is split into `.render` and `.get_image` methods because future transition functions may look beyond the image and need to go into the message object to determine what intermediate states to display.
 
 # Desired cache / query frequencies:
 - Google Sheets - every loop (does not seem to be able to look for updates)
