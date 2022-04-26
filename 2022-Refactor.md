@@ -33,8 +33,7 @@ Previous advertised functionality which will be removed in this update:
 In general this functionality was untested and so was unlikely to work anyway.  Removing it will clean up the code and simplify things.
 
 # Open Questions:
-- Where does the update method live?
-- How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
+- How will font size selection work?
 
 # Resolved Questions
 ## Processing `Message` and `MessageGenerator` objects in the same function
