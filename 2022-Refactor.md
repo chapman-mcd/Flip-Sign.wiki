@@ -37,8 +37,8 @@ In general this functionality was untested and so was unlikely to work anyway.  
 - How to handle messages updating?  Will they pull their information as they are displayed, or as they are added to a list of messages to display?
 
 # Resolved Questions
-## Processing `message` and `message_generator` objects in the same function
-Processing of the initial google sheet pull will be handled via a recursive function which calls any `message_generator`s it finds.  This will allow `message_generator`s to return both `message`s and `message_generator`s with no issue.
+## Processing `Message` and `MessageGenerator` objects in the same function
+Processing of the initial google sheet pull will be handled via a recursive function which calls any `MessageGenerator`s it finds.  This will allow `MessageGenerator`s to return both `Message`s and `MessageGenerator`s with no issue.
 ```python
 initial_list = Google_Sheet_Message_Gen(main_google_sheet_id)
 messages = []
@@ -50,15 +50,23 @@ def recursive_message_gen(messages_out, to_be_processed):
   else:
     next_up = to_be_processed[0]
     # if the first item is a message
-    if isinstance(next_up, message):
+    if isinstance(next_up, Message):
       messages_out.append(next_up)
       recursive_message_gen(messages_out, to_be_processed[1:])
     # vs if the first item is a message generator
-    elif isinstance(next_up, message_generator):
+    elif isinstance(next_up, MessageGenerator):
       to_add = next_up()
       recursive_message_gen(messages_out, to_add + to_be_processed[1:])
 
 recursive_message_gen(messages, initial_list)
+```
+## Update Method
+- How will the sign object and message objects interact?
+- When will the messages themselves update?  Will they pull their info when they are added to the list of messages, or as they are displayed?
+
+General outline of key methods for both `FlipDotDisplay and `Message` classes:
+```python
+class FlipDotDisplay(object):
 ```
 
 # Desired cache / query frequencies:
@@ -68,7 +76,7 @@ recursive_message_gen(messages, initial_list)
 - Weather - locations daily, weather itself every 4h (longer for calendar locations?
 
 
-# Handling new `message` and `message_generator` classes:
+# Handling new `Message` and `MessageGenerator` classes:
 
 In the first iteration of the sign, adding functionality in the form of new message types was very cumbersome.  The master list of sign content lives in a Google Sheet, which is polled and then parsed to create the different message classes.  Each line contains the main message type in column A (e.g. `SpecificDateMessage`) and any additional information in columns B and C (e.g. “Christmas” and “20XX-12-25” for `SpecificDateMessage`). This was handled with a long `if … else` block, since the information in columns B and C needed to be passed differently to the message creator for each message type.  A major pain.
 
@@ -80,7 +88,9 @@ In google sheet:
 
 Inside python, have a dictionary like so:
 
-`{‘SimpleTextMessage’: SimpleTextMessage, ‘SpecificDateMessage’: SpecificDateMessage}`
+```python
+{‘SimpleTextMessage’: SimpleTextMessage, ‘SpecificDateMessage’: SpecificDateMessage}
+```
 
 That way, adding new message classes is:
 1. Code them
