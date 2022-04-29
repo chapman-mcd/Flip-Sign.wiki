@@ -35,6 +35,7 @@ In general this functionality was untested and so was unlikely to work anyway.  
 # Open Questions:
 - How will font size selection work?
 - Font size selection raises another question about what the list of `Message` classes in scope should be.
+- Tests of different basic text message configurations (e.g. centered, larger-for-short-messages) to see what looks good
 
 # Resolved Questions
 ## Processing `Message` and `MessageGenerator` objects in the same function
