@@ -34,6 +34,7 @@ In general this functionality was untested and so was unlikely to work anyway.  
 
 # Open Questions:
 - How will font size selection work?
+- Font size selection raises another question about what the list of `Message` classes in scope should be.
 
 # Resolved Questions
 ## Processing `Message` and `MessageGenerator` objects in the same function
@@ -59,6 +60,16 @@ def recursive_message_gen(messages_out, to_be_processed):
 
 recursive_message_gen(messages, initial_list)
 ```
+
+## `Message` classes in scope
+- Recurrent specific date messages (e.g. Christmas XXXX-12-15)
+- Single instance specific date message based on google calendar `MessageGenerator` NOTE:  Could be combined with the recurrent date messages depending on choices.
+- Image messages
+- Weather: Icons + Data
+- Weather: Description (need to ensure consistent API calls to ensure functional caching)
+- Basic text messages <- Subclasses?  Centered?  “2-Line” to give consistency with Calendar Messages?  Are these options within the same class or different classes?
+
+
 ## Update Method
 - How will the sign object and message objects interact?
 - When will the messages themselves update?  Will they pull their info when they are added to the list of messages, or as they are displayed?
