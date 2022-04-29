@@ -4,5 +4,5 @@ At the moment this will mainly be a place to store musings about the refactor/re
 
 
 # Nomenclature:
-- A `message` is what is eventually displayed on the sign.  Could be an image, could be a song lyric, could be a countdown.
-- A `message_generator` is a function that generates one or more `message`s or `message_generator`s
+- A `Message` is what is eventually displayed on the sign.  Could be an image, could be a song lyric, could be a countdown.
+- A `MessageGenerator` generates one or more `Message`s or `MessageGenerator`s
