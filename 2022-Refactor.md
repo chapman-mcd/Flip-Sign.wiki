@@ -116,17 +116,17 @@ class FlipDotDisplay(object):
     ... do stuff ...
     return None
   
-  def update(self, Message):
+  def update(self, new_message):
     # Tell the provided message to update itself
     Message.render()
     # Determine transition function to use - some transition functions
     # may only work for some message types.  Write a function to choose.
-    transition_function = select_transition_function(self.current_message, Message)
+    transition_function = select_transition_function(self.current_message, new_message)
     # Transition function returns a list of Image objects - display them
-    for image in transition_function(self.current_message, Message):
+    for image in transition_function(self.current_message, new_message):
       self.show(image)
     # Update current_message
-    self.current_message = Message
+    self.current_message = new_message
 ```
 
 Some rationale:
