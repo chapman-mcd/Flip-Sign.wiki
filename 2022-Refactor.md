@@ -40,7 +40,11 @@ In general this functionality was untested and so was unlikely to work anyway.  
 ## How will font size selection work?
 Investigated the `Wand` module (based on imagemagic). Does not fit the need because the main text drawing tool (`Drawing().annotate`) requires that all fonts be registered in the system - it cannot simply accept a .ttf file.  Due to the development on Mac / deployment on Raspberry PI this complicates matters and is a showstopper.  Font registries are a mess that does not need to be in scope for this project.
 
-Instead of a max fontsize and a min fontsize, instead there will now be a tuple of tuples: `((font, size), (font_2, size_2), ...)` to allow for the use of different fonts as the size gets smaller.  A font that works well for ultra-small point sizes may be uglier at the larger point sizes.  This makes the path explicit as sizes decrease. 
+Instead of a max fontsize and a min fontsize, instead there will now be a tuple of tuples: 
+```python
+((font, size), (font_2, size_2), ...)
+```
+This allows for the use of different fonts as the size gets smaller.  A font that works well for ultra-small point sizes may be uglier at the larger point sizes.  This makes the path explicit as sizes decrease. 
 
 Planning to use PIL again, still working on how the centering and sizing/erroring will work.
 
