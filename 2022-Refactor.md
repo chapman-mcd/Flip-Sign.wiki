@@ -37,6 +37,13 @@ In general this functionality was untested and so was unlikely to work anyway.  
 - Font size selection raises another question about what the list of `Message` classes in scope should be.
 - Tests of different basic text message configurations (e.g. centered, larger-for-short-messages) to see what looks good
 
+## How will font size selection work?
+Investigated the `Wand` module (based on imagemagic). Does not fit the need because the main text drawing tool (`Drawing().annotate`) requires that all fonts be registered in the system - it cannot simply accept a .ttf file.  Due to the development on Mac / deployment on Raspberry PI this complicates matters and is a showstopper.  Font registries are a mess that does not need to be in scope for this project.
+
+Instead of a max fontsize and a min fontsize, instead there will now be a tuple of tuples: `((font, size), (font_2, size_2), ...)` to allow for the use of different fonts as the size gets smaller.  A font that works well for ultra-small point sizes may be uglier at the larger point sizes.  This makes the path explicit as sizes decrease. 
+
+Planning to use PIL again, still working on how the centering and sizing/erroring will work.
+
 # Resolved Questions
 ## Processing `Message` and `MessageGenerator` objects in the same function
 Processing of the initial google sheet pull will be handled via a recursive function which calls any `MessageGenerator`s it finds.  This will allow `MessageGenerator`s to return both `Message`s and `MessageGenerator`s with no issue.
