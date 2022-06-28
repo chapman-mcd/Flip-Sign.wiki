@@ -35,7 +35,6 @@ In general this functionality was untested and so was unlikely to work anyway.  
 # Open Questions:
 - Font size selection raises another question about what the list of `Message` classes in scope should be.
 
-
 # Resolved Questions
 ## Processing `Message` and `MessageGenerator` objects in the same function
 Processing of the initial google sheet pull will be handled via a recursive function which calls any `MessageGenerator`s it finds.  This will allow `MessageGenerator`s to return both `Message`s and `MessageGenerator`s with no issue.
