@@ -33,7 +33,7 @@ Previous advertised functionality which will be removed in this update:
 In general this functionality was untested and so was unlikely to work anyway.  Removing it will clean up the code and simplify things.
 
 # Open Questions:
-- Font size selection raises another question about what the list of `Message` classes in scope should be.
+- None.  All questions resolved at this point.
 
 # Resolved Questions
 ## Processing `Message` and `MessageGenerator` objects in the same function
@@ -61,12 +61,13 @@ recursive_message_gen(messages, initial_list)
 ```
 
 ## `Message` classes in scope
-- Recurrent specific date messages (e.g. Christmas XXXX-12-15)
-- Single instance specific date message based on google calendar `MessageGenerator` NOTE:  Could be combined with the recurrent date messages depending on choices.
+- Specific date messages (e.g. Christmas XXXX-12-15). Generated directly or via google calendar.
 - Image messages
 - Weather: Icons + Data
 - Weather: Description (need to ensure consistent API calls to ensure functional caching)
-- Basic text messages <- Subclasses?  Centered?  “2-Line” to give consistency with Calendar Messages?  Are these options within the same class or different classes?
+- Basic text message.  2 subclasses:
+  * Basic_Text - accepts full details in `**kwargs` to control centering, font size sets, etc.
+  * Basic_Text_DateMatch - shortcut for basic text message settings used by the specific date message classes.  Useful to make a basic text message appear similar to a date countdown message.
 
 ## How will font size selection work?
 ### `Wand` vs `PIL`
