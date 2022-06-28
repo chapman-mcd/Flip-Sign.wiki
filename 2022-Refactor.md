@@ -33,20 +33,8 @@ Previous advertised functionality which will be removed in this update:
 In general this functionality was untested and so was unlikely to work anyway.  Removing it will clean up the code and simplify things.
 
 # Open Questions:
-- How will font size selection work?
 - Font size selection raises another question about what the list of `Message` classes in scope should be.
-- Tests of different basic text message configurations (e.g. centered, larger-for-short-messages) to see what looks good
 
-## How will font size selection work?
-Investigated the `Wand` module (based on imagemagic). Does not fit the need because the main text drawing tool (`Drawing().annotate`) requires that all fonts be registered in the system - it cannot simply accept a .ttf file.  Due to the development on Mac / deployment on Raspberry PI this complicates matters and is a showstopper.  Font registries are a mess that does not need to be in scope for this project.
-
-Instead of a max fontsize and a min fontsize, instead there will now be a tuple of tuples: 
-```python
-((font, size), (font_2, size_2), ...)
-```
-This allows for the use of different fonts as the size gets smaller.  A font that works well for ultra-small point sizes may be uglier at the larger point sizes.  This makes the path explicit as sizes decrease. 
-
-Planning to use PIL again, still working on how the centering and sizing/erroring will work.
 
 # Resolved Questions
 ## Processing `Message` and `MessageGenerator` objects in the same function
@@ -80,6 +68,34 @@ recursive_message_gen(messages, initial_list)
 - Weather: Icons + Data
 - Weather: Description (need to ensure consistent API calls to ensure functional caching)
 - Basic text messages <- Subclasses?  Centered?  “2-Line” to give consistency with Calendar Messages?  Are these options within the same class or different classes?
+
+## How will font size selection work?
+### `Wand` vs `PIL`
+Investigated the `Wand` module (based on imagemagic). Does not fit the need because the main text drawing tool (`Drawing().annotate`) requires that all fonts be registered in the system - it cannot simply accept a .ttf file.  Due to the development on Mac / deployment on Raspberry PI this complicates matters and is a showstopper.  Font registries are a mess that does not need to be in scope for this project.  So the font-to-image will again be based on `PIL`.
+
+### Going Beyond Font Size
+Instead of a max fontsize and a min fontsize, instead there will now be a set of fonts, sizes and parameters:
+
+| font | size | min_line_spacing | break_words | ... |
+-------|------|------------------|-------------|-----|
+| PressStart2P | 9 | 1 | False | ... |
+| PressStart2P | 8 | 1 | False | ... |
+| DatDot | 8 | -2 | False | ... |
+| DatDot | 8 | -2 | True | ... |
+
+The configurations will be listed in preference order, and the sets will be iterated through until one fits or there are no more options.  This allows for the font to change as it gets smaller (since a font that looks good at large sizes may not look good at small sizes) and allows a highly customizable set of choices on what is more desirable in different settings.
+
+### Algorithmic Improvements
+
+The improved algorithm is taken from the [`wand` documentation](https://docs.wand-py.org/en/0.6.7/guide/draw.html?highlight=mississippi#word-wrapping).  The core loop of the new approach:
+- iteratively reduces the number of characters per row
+- feeds that input to pythons `textwrap` module
+- uses `PIL`'s `multiline_text_bbox` function to determine the size of the output
+- repeats if the text did not fit in the box
+
+If the number of columns reaches a minimum number, then the font configuration is considered not to fit.  
+  
+Row spacing handling will also be improved - the font size algorithm will run at a minimum row spacing, then row spacing will be expanded to the maximum that fits after the font size is selected.
 
 
 ## Update Method
