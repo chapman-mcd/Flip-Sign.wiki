@@ -9,6 +9,7 @@ This update will address:
 - Improved font size handling (e.g. decide what size will fit)
 - Improve extensibility for new message types / generators
 - More elegant handling of messages vs message generators
+- Bugfix / improvements on calculating time deltas in months (sign now often displays intervals such as 3 mo and 1 mo)
 - A way to control the frequency that messages are displayed.  With a long list of messages to display, information such as weather tends to get diluted.  Need a simple method to control the dilution and adjust.
 
 ## Implement best practices learned since original development
@@ -33,7 +34,7 @@ Previous advertised functionality which will be removed in this update:
 In general this functionality was untested and so was unlikely to work anyway.  Removing it will clean up the code and simplify things.
 
 # Open Questions:
-- None.  All questions resolved at this point.
+- How will the frequency of message display be controlled?
 
 # Resolved Questions
 ## Processing `Message` and `MessageGenerator` objects in the same function
