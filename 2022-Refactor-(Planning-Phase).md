@@ -34,7 +34,7 @@ Previous advertised functionality which will be removed in this update:
 In general this functionality was untested and so was unlikely to work anyway.  Removing it will clean up the code and simplify things.
 
 # Open Questions:
-- Add how recursive message gen will handle `None` values
+- None at the moment
 
 # Resolved Questions
 ## Controlling frequency of `Message` display
@@ -59,8 +59,11 @@ def recursive_message_gen(messages_out, to_be_processed):
     return messages_out
   else:
     next_up = to_be_processed[0]
+    # if the first item is None (the message did not display)
+    if next_up is None:
+      recursive_message_gen(messages_out, to_be_processed[1:]
     # if the first item is a message
-    if isinstance(next_up, Message):
+    elif isinstance(next_up, Message):
       messages_out.append(next_up)
       recursive_message_gen(messages_out, to_be_processed[1:])
     # vs if the first item is a message generator
