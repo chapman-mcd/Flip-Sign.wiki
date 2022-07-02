@@ -34,11 +34,21 @@ Previous advertised functionality which will be removed in this update:
 In general this functionality was untested and so was unlikely to work anyway.  Removing it will clean up the code and simplify things.
 
 # Open Questions:
-- How will the frequency of message display be controlled?
+- None at the moment
 
 # Resolved Questions
-## Processing `Message` and `MessageGenerator` objects in the same function
-Processing of the initial google sheet pull will be handled via a recursive function which calls any `MessageGenerator`s it finds.  This will allow `MessageGenerator`s to return both `Message`s and `MessageGenerator`s with no issue.
+## Controlling frequency of `Message` display
+
+One of the requirements of the project is for `Message` objects to have adjustable display frequency.  This will allow, for example, for `SpecificDateMessage` objects to display more frequently as the date in question gets closer.
+
+All messages will accept a `frequency` argument in the constructor, which can either be a float or a callable.  If a float, this will be the probability that the message will display.  If a callable, the value returned will be a float representing the probability the message will display.  The callable can accept either no arguments or only arguments present in `**kwargs` in the constructor.
+
+Actual display/non-display selection will happen by editing the `__new__` method of the `Message` class and some of its subclasses.  The modified `__new__` method will sometimes return an instance of the appropriate class (if display was selected) and sometimes return `None` (if non-display was selected).
+
+This approach was preferred over putting this logic inside a Factory function, due to the desire to have different defaults per `Message` subclass.  Embedding this functionality into the `__new__` method keeps the differences in display probability behavior within the class itself.  To handle in a Factory, the defaults for all subclasses would need to live within that same Factory.
+
+## Processing `Message` and `MessageFactory` objects in the same function
+Processing of the initial google sheet pull will be handled via a recursive function which calls any `MessageFactory`s it finds.  This will allow `MessageFactory`s to return both `Message`s and `MessageFactory`s with no issue.
 ```python
 initial_list = Google_Sheet_Message_Gen(main_google_sheet_id)
 messages = []
@@ -54,7 +64,7 @@ def recursive_message_gen(messages_out, to_be_processed):
       messages_out.append(next_up)
       recursive_message_gen(messages_out, to_be_processed[1:])
     # vs if the first item is a message generator
-    elif isinstance(next_up, MessageGenerator):
+    elif isinstance(next_up, MessageFactory):
       to_add = next_up()
       recursive_message_gen(messages_out, to_add + to_be_processed[1:])
 
@@ -156,7 +166,7 @@ Some rationale:
 - Weather - locations daily, weather itself every 4h (longer for calendar locations?
 
 
-# Handling new `Message` and `MessageGenerator` classes:
+# Handling new `Message` and `MessageFactory` classes:
 
 In the first iteration of the sign, adding functionality in the form of new message types was very cumbersome.  The master list of sign content lives in a Google Sheet, which is polled and then parsed to create the different message classes.  Each line contains the main message type in column A (e.g. `SpecificDateMessage`) and any additional information in columns B and C (e.g. “Christmas” and “20XX-12-25” for `SpecificDateMessage`). This was handled with a long `if … else` block, since the information in columns B and C needed to be passed differently to the message creator for each message type.  A major pain.
 
