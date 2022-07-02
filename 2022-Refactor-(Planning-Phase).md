@@ -61,7 +61,7 @@ def recursive_message_gen(messages_out, to_be_processed):
     next_up = to_be_processed[0]
     # if the first item is None (the message did not display)
     if next_up is None:
-      recursive_message_gen(messages_out, to_be_processed[1:]
+      recursive_message_gen(messages_out, to_be_processed[1:])
     # if the first item is a message
     elif isinstance(next_up, Message):
       messages_out.append(next_up)
