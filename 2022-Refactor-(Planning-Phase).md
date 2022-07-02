@@ -34,7 +34,7 @@ Previous advertised functionality which will be removed in this update:
 In general this functionality was untested and so was unlikely to work anyway.  Removing it will clean up the code and simplify things.
 
 # Open Questions:
-- None at the moment
+- Add how recursive message gen will handle `None` values
 
 # Resolved Questions
 ## Controlling frequency of `Message` display
