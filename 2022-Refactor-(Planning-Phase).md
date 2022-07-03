@@ -36,14 +36,15 @@ In general this functionality was untested and so was unlikely to work anyway.  
 # Plan for Coding Phase
 
 1. Import / Package Structure
-2. Docstrings
-3. Message Classes
-  - Helper Fucntions
+2. Setup `pytest`
+3. Docstrings
+4. Message Classes
+  - Helper Functions: text wrap / draw; weather API calls; date interval months display
   - Date Messages
   - Image Messages
   - Weather Forecast Message
-4. Sign Class
-5. Message Generators
+5. Sign Class
+6. Message Generators
   - Google Sheets
   - Weather Forecast / Description
   - Google Drive
