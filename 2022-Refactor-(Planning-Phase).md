@@ -33,6 +33,22 @@ Previous advertised functionality which will be removed in this update:
 
 In general this functionality was untested and so was unlikely to work anyway.  Removing it will clean up the code and simplify things.
 
+# Plan for Coding Phase
+
+1. Import / Package Structure
+2. Docstrings
+3. Message Classes
+  - Helper Fucntions
+  - Date Messages
+  - Image Messages
+  - Weather Forecast Message
+4. Sign Class
+5. Message Generators
+  - Google Sheets
+  - Weather Forecast / Description
+  - Google Drive
+
+
 # Open Questions:
 - None at the moment
 
