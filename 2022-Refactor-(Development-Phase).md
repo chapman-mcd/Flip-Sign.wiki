@@ -11,10 +11,23 @@ but what to return from the mid-level functions?
 
 # Layers of Abstraction: Text Wrap / Text Sizing
 
-message size measurement function
-input: PIL font object, message split into lines, line_spacing, align
-how will it work?  draw the message on a giant canvas and then use image.get_bbox()
-returns: size, draw_target (where to tell PIL to draw)
+```python
+def message_size(font: PIL.ImageFont, message: list or str, line_spacing: int, align: str):
+	'''
+	Calculate size in pixels of provided message, along with where to draw the message 
+	so that the first pixel is at the origin (0,0).
+	'''
+	# draw the message on a giant canvas and then use image.get_bbox()
+	return message_size (rows of pixels, cols of pixels), draw_target (x, y)
+
+
+def split_message_no_truncation(box_size: tuple, line_spacing: int, message: str, split_words: Boolean,
+				font: PIL.ImageFont, **kwargs):
+	'''
+	
+	'''
+
+```
 
 num_columns_no_truncation
 input: font / size pair, message unsplit, split_words (boolean), box size
