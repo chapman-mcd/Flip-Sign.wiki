@@ -8,6 +8,8 @@
 top iteration level would prevent repeating the increase spacing / centering code.
 but what to return from the mid-level functions?
 
+- confusing nomenclature in text wrapping between message / text / message written to image.  Needs a consistent way to refer to the text, the text drawn in an image.  Preferably without the word message because that is heavily used elsewhere in the project.
+
 
 # Layers of Abstraction: Text Wrap / Text Sizing
 
@@ -17,15 +19,41 @@ def message_size(font: PIL.ImageFont, message: list or str, line_spacing: int, a
 	Calculate size in pixels of provided message, along with where to draw the message 
 	so that the first pixel is at the origin (0,0).
 	'''
+
 	# draw the message on a giant canvas and then use image.get_bbox()
+
 	return message_size (rows of pixels, cols of pixels), draw_target (x, y)
 
 
-def split_message_no_truncation(box_size: tuple, line_spacing: int, message: str, split_words: Boolean,
-				font: PIL.ImageFont, **kwargs):
+def wrap_text_split_words(text: str, width: int, replace_whitespace=True, drop_whitespace=True,
+			  max_lines=None, placeholder='[...]'):
 	'''
-	
+	'Wraps' text to fit in width columns, with no regard for breaking words in half at the end of
+	a line.  Very similar to string slicing, but it also handles line-leading whitespace and 
+	accepts arguments similar to textwrap.wrap so that it can be a drop-in replacement.
+
+	Returns a list containing the message wrapped into lines.
 	'''
+
+	# recursively? string-slice, replacing leading whitespace at each line
+	# apply appropriate textwrap.wrap keywords
+
+	return message_wrapped
+
+def wrap_message_no_truncation(box_size: tuple, line_spacing: int, message: str, split_words: Boolean,
+				font: PIL.ImageFont, align: str, **kwargs):
+	'''
+	Wraps message to fit inside box_size without truncating at the end.  Follows method from the wand
+	package documentation.  Uses either textwrap.wrap or wrap_text_split_words internally, depending
+	on split_words argument.  **kwargs are all passed to textwrap.wrap / wrap_text_split_words
+
+	Returns a boolean indicating if the message can fit, and a list containing the message post-wrap.
+	'''
+
+	# gradually reduce # of columns and call appropriate wrap function until the message either 
+	# fits in box_size or is too tall
+
+	return fits, message_wrapped
 
 ```
 
