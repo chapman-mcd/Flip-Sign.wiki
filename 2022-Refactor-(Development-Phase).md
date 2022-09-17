@@ -57,11 +57,11 @@ def bbox_text_no_truncation(bbox_size: tuple, line_spacing: int, text: str, spli
 	internally, depending on split_words argument.  **kwargs are all passed to textwrap.wrap or
 	wrap_text_split_words
 
-	Returns a boolean indicating if the message can fit, and a list containing the message
+	Returns a boolean indicating if the text can fit, and a list containing the text
 	post-wrap.
 	'''
 
-	# gradually reduce # of columns and call appropriate wrap function until the message either 
+	# gradually reduce # of columns and call appropriate wrap function until the text either 
 	# fits in box_size or is too tall
 
 	return fits, text_wrapped
@@ -74,12 +74,12 @@ def bbox_text_truncation(bbox_size: tuple, line_spacing: int, text: str, split_w
 	truncation, the message will always fit unless a single line of text is too tall for
 	bbox_size.  **kwargs are passed to textwrap.wrap or wrap_text_split_words
 
-	Returns a boolean indicating if the message can fit, and a list containing the message
+	Returns a boolean indicating if the text can fit, and a list containing the text
 	post-wrap.
 	'''
 
 	# reduce columns until first line fits in width
-	# then reduce lines until message fits in height
+	# then reduce lines until text fits in height
 
 	return fits, text_wrapped
 ```
