@@ -8,21 +8,29 @@
 top iteration level would prevent repeating the increase spacing / centering code.
 but what to return from the mid-level functions?
 
-- confusing nomenclature in text wrapping between message / text / message written to image.  Needs a consistent way to refer to the text, the text drawn in an image.  Preferably without the word message because that is heavily used elsewhere in the project.
+## Confusing nomenclature in text wrapping between message / text / message written to image.
+Needs a consistent way to refer to the text, the text drawn in an image.  Preferably without the word message because that is heavily used elsewhere in the project.
 
+Decisions:
+- refer to the text to be drawn simply as "text"
+- "wrapping" is the act of fitting text in a given number of columns (e.g. `textwrap.wrap`)
+- need a good name for iteratively wrapping until the text either fits or does not
+* 'fitting'
+* 'bboxing' <- chosen
+* 'boxing'
 
 # Layers of Abstraction: Text Wrap / Text Sizing
 
 ```python
-def message_size(font: PIL.ImageFont, message: list or str, line_spacing: int, align: str):
+def text_bbox_size(font: PIL.ImageFont, text: list or str, line_spacing: int, align: str):
 	'''
 	Calculate size in pixels of provided message, along with where to draw the message 
 	so that the first pixel is at the origin (0,0).
 	'''
 
-	# draw the message on a giant canvas and then use image.get_bbox()
+	# draw the text on a giant canvas and then use image.get_bbox()
 
-	return message_size (rows of pixels, cols of pixels), draw_target (x, y)
+	return text_size (rows of pixels, cols of pixels), draw_target (x, y)
 
 
 def wrap_text_split_words(text: str, width: int, replace_whitespace=True, drop_whitespace=True,
@@ -40,12 +48,14 @@ def wrap_text_split_words(text: str, width: int, replace_whitespace=True, drop_w
 
 	return message_wrapped
 
-def wrap_message_no_truncation(box_size: tuple, line_spacing: int, message: str, split_words: Boolean,
+def bbox_text_no_truncation(bbox_size: tuple, line_spacing: int, text: str, split_words: Boolean,
 				font: PIL.ImageFont, align: str, **kwargs):
 	'''
-	Wraps message to fit inside box_size without truncating at the end.  Follows method from the wand
-	package documentation.  Uses either textwrap.wrap or wrap_text_split_words internally, depending
-	on split_words argument.  **kwargs are all passed to textwrap.wrap / wrap_text_split_words
+	Attempts to iteratively wrap text to fit inside bbox_size without truncating at the end.  
+	Does not change font or size, and so allows for possibility text cannot fit.  Follows method 
+	from the wand package documentation.  Uses either textwrap.wrap or wrap_text_split_words 
+	internally, depending on split_words argument.  **kwargs are all passed to textwrap.wrap or
+	wrap_text_split_words
 
 	Returns a boolean indicating if the message can fit, and a list containing the message post-wrap.
 	'''
@@ -53,7 +63,7 @@ def wrap_message_no_truncation(box_size: tuple, line_spacing: int, message: str,
 	# gradually reduce # of columns and call appropriate wrap function until the message either 
 	# fits in box_size or is too tall
 
-	return fits, message_wrapped
+	return fits, text_wrapped
 
 ```
 
