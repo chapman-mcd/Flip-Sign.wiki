@@ -99,8 +99,11 @@ need for recursion if going to remove leading whitespace from newlines
 
 font size iteration function
 input: ordered sets of font parameters (font, size, split words, min spacing, truncate) (dict?  pd.DataFrame?)
-        box size
-        message unsplit
-        center_vertical
-        use_textwrap <- to allow for custom formatting in the base string
- returns: image with the message drawn in the box with largest parameters
+box size
+text unsplit
+center_vertical      
+center_horizontal
+fixed_spacing=None
+**kwargs for textwrap.wrap
+
+returns: image with the message drawn in the box with largest parameters
