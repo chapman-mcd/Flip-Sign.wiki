@@ -4,9 +4,10 @@
 
 # #TODO
 
-- should the drawing happen in the base level or at the top iteration level?
-top iteration level would prevent repeating the increase spacing / centering code.
-but what to return from the mid-level functions?
+# Resolved Questions
+
+## Should the drawing happen in base level or top iteration level?
+Top iteration level, to have common code for increasing line spacing / centering the message after the best font is found.
 
 ## Confusing nomenclature in text wrapping between message / text / message written to image.
 Needs a consistent way to refer to the text, the text drawn in an image.  Preferably without the word message because that is heavily used elsewhere in the project.
@@ -82,28 +83,24 @@ def bbox_text_truncation(bbox_size: tuple, line_spacing: int, text: str, split_w
 	# then reduce lines until text fits in height
 
 	return fits, text_wrapped
+
+def draw_text_best_parameters(params_order: OrderedDict, bbox_size: tuple, text:str,
+			      center_vertical: Boolean, center_horizontal: Boolean, align: str,
+			      fixed_spacing=None, **kwargs):
+	'''
+	Iterates through the font parameters in params_order until text fits in bbox_size.
+	Font parameters are provided as namedtuple with params: font, size, split_words,
+	min_spacing, truncate.  **kwargs passed through to textwrap.wrap
+
+	After the best font parameters are found, adjusts spacing, vertical centering and
+	horizontal centering, depending on parameters.
+
+	Returns an image of bbox_size with text drawn in it as per best found parameters.
+	'''
+
+	# iteratively call appropriate bbox_text with min_spacing until best font found
+	# increase spacing until no longer fits
+	# calculate draw point based on centering and best fit and draw image
+
+	return text_drawn_in_bbox
 ```
-
-num_columns_no_truncation
-input: font / size pair, message unsplit, split_words (boolean), box size
-returns: whether the message can be made to fit (boolean), image of the message written (if fits)
-uses textwrap or textwrap_breakwords internally.  same logic as example from Wand docs
-
-num_columns_truncation
-input: font / size pair, message unsplit, split_words (boolean), box size
-returns whether the message can be made to fit (boolean), image of the message written (if fits)
-
-textwrap_breakwords (called instead of textwrap.wrap)
-wraps text into num_columns, breaking words as necessary
-need for recursion if going to remove leading whitespace from newlines
-
-font size iteration function
-input: ordered sets of font parameters (font, size, split words, min spacing, truncate) (dict?  pd.DataFrame?)
-box size
-text unsplit
-center_vertical      
-center_horizontal
-fixed_spacing=None
-**kwargs for textwrap.wrap
-
-returns: image with the message drawn in the box with largest parameters
