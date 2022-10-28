@@ -90,7 +90,7 @@ def draw_text_best_parameters(params_order: OrderedDict, bbox_size: tuple, text:
 	'''
 	Iterates through the font parameters in params_order until text fits in bbox_size.
 	Font parameters are provided as namedtuple with params: font, size, split_words,
-	min_spacing, truncate.  **kwargs passed through to textwrap.wrap
+	min_spacing, truncate, wrap_text.  **kwargs passed through to textwrap.wrap
 
 	After the best font parameters are found, adjusts spacing, vertical centering and
 	horizontal centering, depending on parameters.
@@ -98,7 +98,8 @@ def draw_text_best_parameters(params_order: OrderedDict, bbox_size: tuple, text:
 	Returns an image of bbox_size with text drawn in it as per best found parameters.
 	'''
 
-	# iteratively call appropriate bbox_text with min_spacing until best font found
+	# iteratively call appropriate function with min_spacing until best font found
+        # (if wrap_text is false, do not wrap text and rely on newlines in the string)
 	# increase spacing until no longer fits
 	# calculate draw point based on centering and best fit and draw image
 
