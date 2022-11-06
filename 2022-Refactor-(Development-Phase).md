@@ -20,6 +20,17 @@ Decisions:
 * 'bboxing' <- chosen
 * 'boxing'
 
+## For the draw_text_best_parameters function:
+
+### Is `fixed_spacing` necessary?
+- Yes, on calendar messages absence of characters which dip below the line on the second line can change the alignment.  Still want this option to keep calendar messages consistent.
+
+### Are `center_horizontal` and `align` redundant?
+- No, they do different things and so can be different.  For example calendar messages use `center_horizontal=True` and `align='left'`.
+
+### Does `**kwargs` even make sense for this function?
+- No, actually kwargs for the wrap function should be a parameter for each font setup.  Changed.
+
 # Layers of Abstraction: Text Wrap / Text Sizing
 
 ```python
