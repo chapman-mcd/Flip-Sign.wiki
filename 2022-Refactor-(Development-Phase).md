@@ -34,6 +34,11 @@ This function turned out to be necessary to handle cases where line breaks are t
 ### Does `**kwargs` even make sense for this function?
 - No, actually kwargs for the wrap function should be a parameter for each font setup.  Changed.
 
+### What should be a wrap parameter (e.g. changes per iteration) and what should be a function argument?
+- `wrap_text`: Function parameter.  `wrap_text=False` will mostly be used by calendar messages for consistency and manually for specific messages.  As a result, it makes sense to keep this function-level instead of possibly changing per iteration.
+- `placeholder` (for word wrap functions): font parameter.  handled in `wrap_kws` dictionary in font parameters.
+- `break_long_words` (word wrap function kwarg): font parameter.  also handled in `wrap_kws` dictionary.
+
 # Layers of Abstraction: Text Wrap / Text Sizing
 
 ```python
