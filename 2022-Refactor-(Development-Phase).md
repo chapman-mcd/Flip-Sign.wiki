@@ -22,6 +22,9 @@ Decisions:
 
 ## For the draw_text_best_parameters function:
 
+### `check_bbox_no_word_wrap` function
+This function turned out to be necessary to handle cases where line breaks are to be specified in the text itself using `\n` characters.  For those, no word wrap function is necessary, but syntactically it is sort of necessary.  As a result, this simple function was added which performs no word wrapping but does check if the provided text fits in the bounding box.
+
 ### Is `fixed_spacing` necessary?
 - Yes, on calendar messages absence of characters which dip below the line on the second line can change the alignment.  Still want this option to keep calendar messages consistent.
 
