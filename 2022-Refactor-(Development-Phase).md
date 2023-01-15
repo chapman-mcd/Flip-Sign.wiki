@@ -6,6 +6,14 @@
 
 # Resolved Questions
 
+## Error Handling
+
+Errors/problems in the `__init__` method of a Message class will be handled, logged and the message's `self.display` attribute will be set to False.
+
+Errors/problems in the `render` method of a Message class will be handled and logged.  To help this, the display's `update` function will need to return a boolean to indicate if the update was successful (to allow for another message display to be attempted).
+
+Errors in a `MessageGenerator` will be logged and the generator will return a simple text message indicating an error (to get the log checked).
+
 ## Should the drawing happen in base level or top iteration level?
 Top iteration level, to have common code for increasing line spacing / centering the message after the best font is found.
 
