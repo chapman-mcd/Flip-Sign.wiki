@@ -1,6 +1,18 @@
 # Imprevistos
 
-1.  How / where to handle all-day events created outside current time zone (e.g. so they show up as starting at 2AM the day before)?  -- Answer:  Handle in calendar harvest.  No time zone corrections occur in the time delta formatting.
+## 1.  How / where to handle all-day events created outside current time zone (e.g. so they show up as starting at 2AM the day before)?
+
+Answer:  Handle in calendar harvest.  No time zone corrections occur in the time delta formatting.
+
+## 2. Aligning text in date messages
+
+### Problem
+
+The time strings can be either length 2 ('3d', '4h', '5m') or length 3 ('6mo', '15d', '45m').  This interacts poorly with the alignment option since it can only align on filled space.  The idea is to have the date messages print with letters exactly on top of each other, regardless of whether the time strings have a length of 3 or 2.
+
+### Solution
+
+Update to alignment options.  Instead of `center_vertical` and `center_horizontal` there will now be `vertical_align` and `horizontal_align` options.  The default for both `vertical_align` and `horizontal_align` will be 'center', which will function exactly the same as `center_vertical=True` or `center_horizontal=True`.  An int will also be accepted, which is to be interpreted as the offset to be added to the draw target from the top left origin.  So a `horizontal_align` of 2 will cause the draw target to be shifted 2 pixels to the right, and a `vertical_align` of 2 will cause the draw target to be shifted 2 pixels down.
 
 # #TODO
 
