@@ -14,6 +14,14 @@ The time strings can be either length 2 ('3d', '4h', '5m') or length 3 ('6mo', '
 
 Update to alignment options.  Instead of `center_vertical` and `center_horizontal` there will now be `vertical_align` and `horizontal_align` options.  The default for both `vertical_align` and `horizontal_align` will be 'center', which will function exactly the same as `center_vertical=True` or `center_horizontal=True`.  An int will also be accepted, which is to be interpreted as the offset to be added to the draw target from the top left origin.  So a `horizontal_align` of 2 will cause the draw target to be shifted 2 pixels to the right, and a `vertical_align` of 2 will cause the draw target to be shifted 2 pixels down.
 
+## 3.  Time Zone handling in the calendar harvest
+
+- Package operates on the time zone of the machine running it.
+- All-day events are treated as being in the current time zone
+- Events with a time associated should be displayed in the current timezone
+- Google calendar seems to store events as a full timestamp (including timezone offset) and then with an associated timezone
+- As a result, the google calendar timezone can be ignored and the full timestamp converted to the current timezone
+
 # #TODO
 
 # Resolved Questions
