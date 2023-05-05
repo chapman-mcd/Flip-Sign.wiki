@@ -22,6 +22,23 @@ Update to alignment options.  Instead of `center_vertical` and `center_horizonta
 - Google calendar seems to store events as a full timestamp (including timezone offset) and then with an associated timezone
 - As a result, the google calendar timezone can be ignored and the full timestamp converted to the current timezone
 
+## 4. Google Calendar treatment of all-day events.
+
+Google Calendar has a different convention for all-day events than the date message architecture.  For a single-day all-day event, for example Tax Day of April 15th:
+- Google provides start date of YYYY-04-15 and end date of YYYY-04-16 (as dates with no associated timestamp) and does not have an internal boolean to indicate the event is all-day
+- The date message is set up to expect a start date = end date, both being YYYY-04-15, and all-day=true.
+
+
+### Options
+1. Rearchitect the `EphemeralDateMessage` class (and tests) to conform to the way Google handles the all-day events, given that the `EphemeralDateMessage` class essentially only exists to handle google calendar events.
+2. Handle the translation from one convention to the other inside the `GoogleCalendarMessageFactory` class.
+
+Decided on option 2, since:
+- It is a simple convention, no change in data.
+- Google could change their convention in the future.
+
+The translation will happen inside the `GoogleCalendarMessageFactory` class.
+
 # #TODO
 
 # Resolved Questions
