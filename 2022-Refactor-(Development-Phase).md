@@ -59,6 +59,12 @@ Time-zone aware and time-zone naive datetime objects cannot be subtracted or com
 
 Decision: refactor to use time-zone aware objects.
 
+### Sub-dilemma during refactor: should recurring date messages (like Christmas, Carnival, etc) be required to provide timezone-aware objects or should they be time-zone naive?
+
+Reflection: they already have to provide datetime objects and not simple strings like '1999-12-31'.  Why should they not have to provide timezone-aware ones?
+
+Decision: recurring date messages should expect timezone-aware input.
+
 
 # #TODO
 
