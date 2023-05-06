@@ -39,6 +39,27 @@ Decided on option 2, since:
 
 The translation will happen inside the `GoogleCalendarMessageFactory` class.
 
+## 5. Time-zone naive vs time-zone aware datetime objects
+
+In the helper functions development, time-zone naive datetime objects were used.  The google calendar pull will often/always return time-zone aware datetime objects, especially when the event is created outside the "native" time zone of the calendar (e.g. while on vacation).
+
+Time-zone aware and time-zone naive datetime objects cannot be subtracted or compared.  So the system must either use all time-zone naive or all time-zone aware datetime objects.
+
+### Options:
+1. Inside the google calendar pull, generate time-zone aware datetime objects from the google calendar, convert them to the time zone of the sign, and then make them time-zone naive.
+2. Refactor previous code to use time-zone aware datetime objects instead of time-zone naive datetime objects (principally in the calls to datetime.datetime.now()).
+
+### Issues / Considerations:
+
+- Using all time-zone aware datetime objects has the benefit of properly accounting for daylight savings time, at the cost of adding dependencies on `pytz` and `tzlocal` (`tzlocal` important because of the way functions like `add_months` work)
+- `tzlocal` and `pytz` are in the process of breaking up, where `tzlocal` will no longer return `pytz` objects.  However, at least on the systems of interest (macOS and Raspbian) `tzlocal.get_localzone_name` returns a proper timezone name, which can be fed into `pytz.timezone` for future-proofing against versions of `tzlocal` which do not directly return `pytz` objects.
+- Refactoring / rewriting is not super fun, but does offer opportunity to learn about how to use `git stash` to clean up current changes, refactor the old code, and then replace the current changes.
+- All things considered, standardizing on time-zone naive objects is probably the faster solution but obviously the less 'complete/correct' one.
+
+
+Decision: refactor to use time-zone aware objects.
+
+
 # #TODO
 
 # Resolved Questions
