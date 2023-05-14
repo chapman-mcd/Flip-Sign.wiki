@@ -65,6 +65,16 @@ Reflection: they already have to provide datetime objects and not simple strings
 
 Decision: recurring date messages should expect timezone-aware input.
 
+## 6. How to parse input (specifically for GoogleSheetMessageFactory) so that it is safe but can also reference functions defined in the project?
+
+### Problem Statement
+
+Stated initially to use a dictionary to store the objects and parse the `args` and `kwargs` as JSON from the google sheet.  However, found out JSON cannot reference local objects, nor can a similar python equivalent `ast.literal_eval`.  The `asteval` project seeks to provide a "safe" alternative to `eval` but adds another dependency, which I am making a face at.
+
+### Proposed solution
+
+Parse arguments using `ast.literal_eval`.  Within the `GoogleSheetMessageFactory` object, check for the presence of any string `**kwargs` in the local function dictionary.  If they exist, replace the string with a reference to the function.  This is less elegant than a simple parse (requires a few more lines) but accomplishes what I need without adding a dependency.
+
 
 # #TODO
 
