@@ -86,7 +86,13 @@ Errors/problems in the `__init__` method of a Message class will be handled, log
 
 Errors/problems in the `render` method of a Message class will be handled and logged at the Display level.  To help this, the display's `update` function will need to return a boolean to indicate if the update was successful (to allow for another message display to be attempted).
 
-Errors in a MessageFactory during `generate_messages` will be logged and handled within the MessageFactory and the factory will return a simple text message indicating an error (to get the log checked).
+Errors in a MessageFactory during `generate_messages` will depend on the error in question, and what it is symptomatic of.  Errors which suggest global issues (such as internet offline) will not be caught, so that the main loop can run an exponential backoff.  Errors which suggest issues specific to the message factory (such as "invalid google drive folder") will be logged and the message factory will return a single `BasicTextMessage` to get the log checked.
+
+### Table (comedy?) of Errors
+
+| Error | Where it Happens | Why it Happens | Handling |
+|-------|-------------|----------|---------|
+|`google.auth.exceptions.TransportError`| `hlp.get_credentials` |DNS failure / no internet | Handled in main loop for exponential backoff |
 
 ## Should the drawing happen in base level or top iteration level?
 Top iteration level, to have common code for increasing line spacing / centering the message after the best font is found.
