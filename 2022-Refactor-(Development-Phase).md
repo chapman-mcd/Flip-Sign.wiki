@@ -93,6 +93,7 @@ Errors in a MessageFactory during `generate_messages` will depend on the error i
 | Error | Where it Happens | Why it Happens | Handling |
 |-------|-------------|----------|---------|
 |`google.auth.exceptions.TransportError`| `hlp.get_credentials` |DNS failure / no internet | Handled in main loop for exponential backoff |
+|`urllib.error.URLError` | `hlp.accuweather_api_request` | No internet / cable disconnected | Main loop for `MessageFactory.generate_messages`, inside `FlipDotDisplay.update` for `Message.render` |
 
 ## Should the drawing happen in base level or top iteration level?
 Top iteration level, to have common code for increasing line spacing / centering the message after the best font is found.
